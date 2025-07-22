@@ -11,7 +11,7 @@ from kivy.config import Config
 Config.set('graphics', 'resizable', '1')
 
 from kivy.core.window import Window
-from kivy.app import App
+from kivymd.app import MDApp
 from kivy.core.text import LabelBase
 from kivy.uix.screenmanager import ScreenManager, FadeTransition
 from screens.home_screen import HomeScreen
@@ -33,7 +33,7 @@ class MindNestScreenManager(ScreenManager):
         # Set the initial screen
         self.current = "home"
 
-class MindNestApp(App):
+class MindNestApp(MDApp):
     def build(self):
         sm = ScreenManager(transition=FadeTransition())
         sm.add_widget(HomeScreen(name='home'))

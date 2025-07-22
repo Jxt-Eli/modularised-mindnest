@@ -1,15 +1,26 @@
-from kivy.uix.screenmanager import Screen
+import assets.fonts
+from kivymd.uix.screen import MDScreen
 from kivy.uix.floatlayout import FloatLayout
 from kivy.uix.image import Image
 from kivy.uix.widget import Widget
 from kivy.graphics import Color, Ellipse, Line, Rectangle, RoundedRectangle
-from core.interactive import add_interactive_behavior
-from kivy.uix.button import Button
-from kivy.uix.label import Label
+from core.interactive import add_interactive_behavior, add_mdlabel
+from kivymd.uix.button import MDIconButton, MDRectangleFlatButton, MDFillRoundFlatIconButton
+from kivymd.uix.button import MDRaisedButton
+from kivymd.uix.label import MDLabel
 from kivy.core.window import Window
 import os
+from kivy.uix.behaviors import ButtonBehavior
+from kivy.animation import Animation
+from kivy.uix.anchorlayout import AnchorLayout
+from kivymd.uix.dialog import MDDialog
+from kivymd.uix.list import OneLineListItem
+from kivy.core.text import LabelBase
+# Register a custom font for use in the app
 
-class SettingsScreen(Screen):
+
+
+class SettingsScreen(MDScreen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
 
@@ -19,14 +30,13 @@ class SettingsScreen(Screen):
 
         self.build_ui()
 
-    def go_to_home(self, instance, touch):
-        if instance.collide_point(*touch.pos):
-            self.manager.transition.direction = 'right'
-            self.manager.current = 'home'
+    def go_to_home(self, instance):
+        self.manager.transition.direction = 'right'
+        self.manager.current = 'home'
 
     def build_ui(self):
         root = FloatLayout()
-        img_path = os.path.join('assets', 'background_screens', 'mobile_glassmorphism.png')
+        img_path = os.path.join('assets', 'background_screens', 'final_gradient.png')
         background = Image(source=img_path,
                            allow_stretch=True,
                            keep_ratio=False,
@@ -39,7 +49,8 @@ class SettingsScreen(Screen):
 
         with glass_panel.canvas:
             # Frosted translucent fill
-            Color(1, 1, 1, 0)
+            Color(0.95, 0.95, 0.95, 0.65)
+            # syncing position and sizes if the outer lines with the position of the glass panel
             self.full_glass = Rectangle(
                 pos=glass_panel.pos,
                 size=glass_panel.size
@@ -70,7 +81,7 @@ class SettingsScreen(Screen):
 
             glass_panel.bind(pos=update_glow_lines, size=update_glow_lines)
 
-
+        # set the layer so that it adjusts to screen resizes and various screen sizes
         def update_glass(instance, value):
             if self.full_glass:
                 self.full_glass.pos = instance.pos
@@ -85,40 +96,116 @@ class SettingsScreen(Screen):
         glass_panel.bind(pos=update_glass, size=update_glass)
         root.add_widget(glass_panel)
 
-        # Create a pill-shaped glassmorphic home button
-        home_btn = Widget(
+        
+            
+        class ImageButton(ButtonBehavior, Image):
+            pass
+
+        home_icon_path = os.path.join('assets', 'background_screens', 'home.png')
+        home_btn = ImageButton(
+            source=home_icon_path,
             size_hint=(None, None),
-            size=(100, 40),
+            size=(30, 30),
             pos_hint={'x': 0.05, 'top': 0.95}
         )
 
-        with home_btn.canvas.before:
-            # Translucent pill background
-            Color(1, 1, 1, 0.15)
-            self.home_btn_bg = RoundedRectangle(
-                pos=home_btn.pos,
-                size=home_btn.size,
-                radius=[20]
-            )
-            # Glowing border
-            Color(1, 1, 1, 0.8)
-            self.home_btn_border = Line(
-                rounded_rectangle=(home_btn.x, home_btn.y, home_btn.width, home_btn.height, 20),
-                width=1.4
-            )
+        # Add press/release effect only to this button
+        def on_press_effect(instance):
+            instance.opacity = 0.5
 
-        def update_home_btn(instance, value):
-            self.home_btn_bg.pos = instance.pos
-            self.home_btn_bg.size = instance.size
-            self.home_btn_border.rounded_rectangle = (
-                instance.x, instance.y, instance.width, instance.height, 20
-            )
+        def on_release_effect(instance):
+            instance.opacity = 1.0
+            self.go_to_home(instance)
 
-        '''home_btn.bind(pos=lambda inst, val: setattr(self.home_btn_border, 'pos', val),
-                size=lambda inst, val: setattr(self.home_btn_border, 'size', val))'''
-        home_btn.bind(pos=update_home_btn, size=update_home_btn)
-        add_interactive_behavior(home_btn)
-        home_btn.bind(on_touch_down=self.go_to_home)
+        home_btn.bind(on_press=on_press_effect, on_release=on_release_effect)
+
         root.add_widget(home_btn)
 
+        # I added them here insted of after the glass section function since addind them after the glass_section will mean doing it outside of the build_ui
+        # three settings sections and their icons
+        # Create a first section with the light and dark mode toggle switch 
+        section1 = self.glass_section(pos_hint={'x': 0.1, 'y': 0.7})
+        root.add_widget(section1)
+
+        '''
+        light_and_dark_mode_icon = Image(
+            source=reminder_icon_path,
+            size_hint=(None, None),
+            size=(40, 40),
+            pos_hint={'x': 0.02, 'center_y': 0.5}  # Center the image in the layout
+        )
+        section2.add_widget(light_and_dark_mode_icon)
+        '''
+
+        # Create a second section with a reminder icon
+        section2 = self.glass_section(pos_hint={'x': 0.1, 'y': 0.55})
+        root.add_widget(section2)
+        
+        # Reminder icon path
+        reminder_icon_path = os.path.join('assets', 'background_screens', 'bell.png')  # icon path for the reminder icon
+        print(f"Looking for reminder icon at: {os.path.abspath(reminder_icon_path)}")
+        print(f"Reminder icon exists: {os.path.exists(reminder_icon_path)}")
+
+    
+        reminder_icon = Image(
+            source=reminder_icon_path,
+            size_hint=(None, None),
+            size=(40, 40),
+            pos_hint={'x': 0.02, 'center_y': 0.5}  # Center the image in the layout
+        )
+        section2.add_widget(reminder_icon)
+
+        add_mdlabel(section2, text="add journalling reminder", pos_hint={'center_x': 0.5, 'center_y': 0.5}, font_size="20sp", font_name="CustomFont")
+
+        section3 = self.glass_section(pos_hint={'x': 0.1, 'y': 0.4}) 
+        root.add_widget(section3)
+
+        # Reset icon path
+        reset_icon_path = os.path.join('assets', 'background_screens', 'reset.png')
+        reset_icon = Image(
+            source=reset_icon_path,
+            size_hint=(None, None),
+            size=(40, 40),
+            pos_hint={'x': 0.02, 'center_y': 0.5}  # position the icon in the section3
+        )
+        section3.add_widget(reset_icon)
+
+        section4 = self.glass_section(pos_hint={'x': 0.1, 'y': 0.25})
+        root.add_widget(section4)
+
+        # Font icon path
+        font_icon_path = os.path.join('assets', 'background_screens', 'font.png')  # icon path for the font icon
+        font_icon = Image(
+            source=font_icon_path,
+            size_hint=(None, None),
+            size=(40, 40),
+            pos_hint={'x': 0.02, 'center_y': 0.5}  # Center the image in the layout
+        )
+        section4.add_widget(font_icon)
+       
         self.add_widget(root)
+
+# this is where the build_ui ends and below are functions and maybe classes that might be created later
+
+    def glass_section(self, pos_hint, height=80, **kwargs):
+        glass = FloatLayout(size_hint=(0.8, None), height=80, pos_hint=pos_hint, **kwargs)
+        with glass.canvas:
+            glass_color = Color(0.95, 0.95, 0.95, 0.8)  # Consistent opacity
+            glass_rect = RoundedRectangle(pos=glass.pos, size=glass.size, radius=[40])  # Consistent radius
+        with glass.canvas:
+            glass_border = Color(1, 0.15, 0.5, 0.6)
+            glass_line = Line(rounded_rectangle=(glass.x, glass.y, glass.width, glass.height, 40), width=1.3)
+            
+        def update_glass_border(instance, value):
+            glass_line.rounded_rectangle = (instance.x, instance.y, instance.width, instance.height, 40)
+            
+        glass.bind(pos=update_glass_border, size=update_glass_border)
+        
+        def update_glass_rect(instance, value):
+            glass_rect.pos = instance.pos
+            glass_rect.size = instance.size
+
+        glass.bind(pos=update_glass_rect, size=update_glass_rect)
+        return glass
+
+    

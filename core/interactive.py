@@ -1,6 +1,10 @@
+import assets.fonts
 from kivy.animation import Animation
 from kivy.utils import platform
 from kivy.core.window import Window
+from kivymd.uix.label import MDLabel
+from kivy.core.text import LabelBase
+LabelBase.register(name="CustomFont", fn_regular="assets/fonts/bumbbled.otf")
 
 try:
     from plyer import vibrator
@@ -46,3 +50,18 @@ def add_interactive_behavior(widget):
                     widget.is_hovered = False
                     Animation(size=(widget.original_size), duration=0.1).start(widget)
         Window.bind(mouse_pos=on_hover)
+
+def add_mdlabel(parent, text, pos_hint=None, font_name="CustomFont", font_size="20sp", theme_text_color="Custom", text_color=(0,0,0,1), halign="center", valign="middle", **kwargs):
+    label = MDLabel(
+        text=text,
+        font_name=font_name,  # e.g., "H5", "Subtitle1", "Body1", etc.
+        font_size=font_size,
+        theme_text_color=theme_text_color,  # "Primary", "Secondary", "Custom", etc.
+        text_color=text_color,  # Only used if theme_text_color="Custom"
+        pos_hint=pos_hint or {'center_x': 0.5, 'center_y': 0.5},
+        halign=halign,
+        valign=valign,
+        **kwargs
+    )
+    parent.add_widget(label)
+    return label

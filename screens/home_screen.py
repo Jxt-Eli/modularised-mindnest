@@ -1,7 +1,12 @@
 import os
 
+# Get the absolute path to the directory containing this file (its like the gps of home_screen.py, it pinpoints the location of this file   )
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Build the path to the custom font file (relative to BASE_DIR)
 FONT_PATH = os.path.join(BASE_DIR, '..', 'assets', 'fonts', 'my_font.ttf')
+
+# Convert FONT_PATH to an absolute path (for safety)
 FONT_PATH = os.path.abspath(FONT_PATH)
 
 from kivy.uix.screenmanager import Screen
@@ -15,7 +20,6 @@ import os
 from kivy.core.text import LabelBase
 from core.interactive import add_interactive_behavior
 from utils.check_gif import check_gif
-LabelBase.register(name="CustomFont", fn_regular="assets/fonts/fontname5.ttf")
 
 
 class HomeScreen(Screen):
