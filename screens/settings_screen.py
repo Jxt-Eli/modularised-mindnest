@@ -3,20 +3,15 @@ from kivymd.uix.screen import MDScreen
 from kivy.uix.floatlayout import FloatLayout
 from kivy.uix.image import Image
 from kivy.uix.widget import Widget
-from kivy.graphics import Color, Ellipse, Line, Rectangle, RoundedRectangle
-from core.interactive import add_interactive_behavior, add_mdlabel
-from kivymd.uix.button import MDIconButton, MDRectangleFlatButton, MDFillRoundFlatIconButton
-from kivymd.uix.button import MDRaisedButton
-from kivymd.uix.label import MDLabel
+from kivy.graphics import Color, Line, Rectangle, RoundedRectangle
+from core.interactive import add_mdlabel
 from kivy.core.window import Window
 import os
 from kivy.uix.behaviors import ButtonBehavior
-from kivy.animation import Animation
-from kivy.uix.anchorlayout import AnchorLayout
-from kivymd.uix.dialog import MDDialog
-from kivymd.uix.list import OneLineListItem
 from kivy.core.text import LabelBase
 # Register a custom font for use in the app
+
+LabelBase.register(name="CustomFont", fn_regular="assets/fonts/bumbbled.otf")
 
 
 
@@ -127,6 +122,9 @@ class SettingsScreen(MDScreen):
         section1 = self.glass_section(pos_hint={'x': 0.1, 'y': 0.7})
         root.add_widget(section1)
 
+        # Add label for section 1 (light/dark mode)
+        add_mdlabel(section1, text="Theme Settings", pos_hint={'center_x': 0.45, 'center_y': 0.5}, font_size="30sp", font_name="CustomFont", text_color=(0, 0, 0, 1))
+
         '''
         light_and_dark_mode_icon = Image(
             source=reminder_icon_path,
@@ -155,7 +153,7 @@ class SettingsScreen(MDScreen):
         )
         section2.add_widget(reminder_icon)
 
-        add_mdlabel(section2, text="add journalling reminder", pos_hint={'center_x': 0.5, 'center_y': 0.5}, font_size="20sp", font_name="CustomFont")
+        add_mdlabel(section2, text="add journalling reminder", pos_hint={'center_x': 0.45, 'center_y': 0.5}, font_size="30sp", font_name="CustomFont", text_color=(0, 0, 0, 1))
 
         section3 = self.glass_section(pos_hint={'x': 0.1, 'y': 0.4}) 
         root.add_widget(section3)
@@ -170,6 +168,9 @@ class SettingsScreen(MDScreen):
         )
         section3.add_widget(reset_icon)
 
+        # Add label for section 3 (reset)
+        add_mdlabel(section3, text="Reset Data", pos_hint={'center_x': 0.45, 'center_y': 0.5}, font_size="30sp", font_name="CustomFont", text_color=(0, 0, 0, 1))
+
         section4 = self.glass_section(pos_hint={'x': 0.1, 'y': 0.25})
         root.add_widget(section4)
 
@@ -182,6 +183,9 @@ class SettingsScreen(MDScreen):
             pos_hint={'x': 0.02, 'center_y': 0.5}  # Center the image in the layout
         )
         section4.add_widget(font_icon)
+
+        # Add label for section 4 (font settings)
+        add_mdlabel(section4, text="Font Settings", pos_hint={'center_x': 0.45, 'center_y': 0.5}, font_size="0sp", font_name="CustomFont", text_color=(0, 0, 0, 1))
        
         self.add_widget(root)
 

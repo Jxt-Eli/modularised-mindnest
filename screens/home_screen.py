@@ -1,4 +1,11 @@
+from kivy.uix.screenmanager import Screen
+from kivy.uix.floatlayout import FloatLayout
+from kivy.uix.image import Image
+from kivy.uix.label import Label
+from kivy.uix.widget import Widget
+from kivy.graphics import Color, RoundedRectangle, Line, Ellipse
 import os
+from core.interactive import add_interactive_behavior
 
 # Get the absolute path to the directory containing this file (its like the gps of home_screen.py, it pinpoints the location of this file   )
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -9,17 +16,6 @@ FONT_PATH = os.path.join(BASE_DIR, '..', 'assets', 'fonts', 'my_font.ttf')
 # Convert FONT_PATH to an absolute path (for safety)
 FONT_PATH = os.path.abspath(FONT_PATH)
 
-from kivy.uix.screenmanager import Screen
-from kivy.uix.floatlayout import FloatLayout
-from kivy.uix.image import Image
-from kivy.uix.label import Label
-from kivy.uix.widget import Widget
-from kivy.graphics import Color, RoundedRectangle, Line, Ellipse
-from kivy.utils import platform
-import os
-from kivy.core.text import LabelBase
-from core.interactive import add_interactive_behavior
-from utils.check_gif import check_gif
 
 
 class HomeScreen(Screen):
@@ -49,7 +45,7 @@ class HomeScreen(Screen):
         
         # Bold statement
         label = Label(
-            text="Hello, Eli!",
+            text="Hello, Eunice!",
             font_name="CustomFont",
             font_size='80sp',
             bold=True,

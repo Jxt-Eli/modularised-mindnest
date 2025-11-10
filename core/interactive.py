@@ -36,6 +36,8 @@ def add_interactive_behavior(widget):
                     vibrator.vibrate(time=0.05)
             except:
                 pass
+                '''error as e:
+                print(f"Vibration error: {e}")'''
 
     widget.bind(on_touch_down=on_touch)
 

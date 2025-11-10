@@ -18,9 +18,9 @@ from screens.home_screen import HomeScreen
 from screens.settings_screen import SettingsScreen
 from screens.meditation_screen import MeditationScreen
 from screens.journal_screen import JournalScreen
-from backend.viginere_cipher import process_text, create_tabula_recta
-from backend.memory import JournalManager
-from backend.settingsmanager import SettingsManager
+from logic.viginere_cipher import process_text, create_tabula_recta
+from logic.memory import JournalManager
+from logic.settingsmanager import SettingsManager
 
 class MindNestScreenManager(ScreenManager):
     def __init__(self, **kwargs):
